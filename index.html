@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+    integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <title>LinkedIn</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      height: 100dvh;
+      width: 100dvw;
+      display: flex;
+      scrollbar-width: none;
+      overflow: auto;
+      background-color: rgb(197, 197, 197);
+    }
+
+    .top {
+      top: 0;
+      height: 55px;
+      width: 100dvw;
+      position: fixed;
+      background-color: white;
+      z-index: 1000;
+    }
+
+    .logo {
+      height: 40px;
+      display: flex;
+      margin: 5px;
+      margin-left: 130px;
+      gap: 10px;
+    }
+
+    .searchbar {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .searchbar i {
+      position: absolute;
+      left: 10px;
+      color: gray;
+    }
+
+    .search {
+      border-radius: 20px;
+      border: none;
+      height: 35px;
+      width: 280px;
+      font-size: 15px;
+      padding-left: 35px;
+    }
+
+    .topicons {
+      display: flex;
+      font-size: 20px;
+      margin-left: 200px;
+      padding: 10px;
+      gap: 30px;
+      justify-content: space-evenly;
+    }
+
+    .common {
+      cursor: pointer;
+    }
+
+    .common p {
+      opacity: 0.8;
+      font-size: 8px;
+    }
+
+    .common :hover {
+      height: 100%;
+      background-color: rgba(255, 255, 255, 0.204);
+    }
+
+    .left {
+      margin-top: 50px;
+      height: 100dvh;
+      width: 29%;
+    }
+
+    .b {
+      padding: 10px;
+      margin: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .left .b .b1 {
+      height: 240px;
+      width: 250px;
+      background-color: white;
+      border-radius: 10px;
+    }
+
+    .leftprofile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+
+    }
+
+    .banner {
+      height: 60px;
+      width: 100%;
+      border-radius: 10px 10px 0 0;
+      cursor: pointer;
+    }
+
+    .profile {
+      position: absolute;
+      top: 30px;
+      left: 20%;
+      transform: translateX(-50%);
+      height: 60px;
+      width: 60px;
+      border-radius: 50%;
+      border: 3px solid white;
+      background-color: #fff;
+      cursor: pointer;
+    }
+
+    .myname {
+      margin-top: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 10px;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .pujitha {
+      font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    }
+
+    .aspring {
+      opacity: 0.9;
+    }
+
+    .hyd {
+      opacity: 0.7;
+    }
+
+    .gctcc {
+      display: flex;
+      padding: 1px;
+      gap: 5px;
+    }
+
+    .gctcc img {
+      height: 20px;
+      width: 20px;
+      border-radius: 50%;
+
+    }
+
+    .gctc {
+      font: bold;
+    }
+
+    .left .b .b2 {
+      height: 80px;
+      width: 250px;
+      background-color: white;
+      border-radius: 10px;
+    }
+
+    .left .b .b3 {
+      height: 80px;
+      width: 250px;
+      background-color: white;
+      border-radius: 10px;
+    }
+
+    .left .b .b2 .lefttprofile {
+      display: flex;
+      flex-direction: column;
+      margin: 10px;
+      gap: 20px;
+      cursor: pointer;
+    }
+
+    .profileviewers {
+      font: bold;
+      display: flex;
+      gap: 100px;
+    }
+
+    .postimpressions {
+      font: bold;
+      display: flex;
+      gap: 100px;
+    }
+
+    .num {
+      color: blue;
+    }
+
+    .b33 {
+      display: flex;
+      flex-direction: column;
+      margin: 10px;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .left .b .b4 {
+      height: 160px;
+      width: 250px;
+      background-color: white;
+      border-radius: 10px;
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      padding: 15px;
+      font-size: 14px;
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .item i {
+      font-size: 18px;
+      color: #333;
+    }
+
+    .item span {
+      font-weight: 500;
+      color: #111;
+    }
+
+
+    .mid {
+      margin-top: 50px;
+      height: 100dvh;
+      width: 40%;
+    }
+
+    .access {
+      opacity: 0.7;
+      cursor: pointer;
+    }
+
+    .m {
+      padding: 10px;
+      margin: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .mid .m .b1 {
+      height: 115px;
+      width: 600px;
+      background-color: white;
+      border-radius: 10px;
+    }
+
+    .mid .m .b2 {
+      height: 620px;
+      width: 600px;
+      background-color: white;
+      border-radius: 10px;
+    }
+
+    .mid .m .b3 {
+      height: 620px;
+      width: 600px;
+      background-color: white;
+      border-radius: 10px;
+    }
+
+    .mid .m .b4 {
+      height: 620px;
+      width: 600px;
+      background-color: white;
+      border-radius: 10px;
+    }
+
+    .mid .m .b5 {
+      height: 470px;
+      width: 600px;
+      background-color: white;
+      border-radius: 10px;
+    }
+
+    .mid .m .b6 {
+      height: 620px;
+      width: 600px;
+      background-color: white;
+      border-radius: 10px;
+    }
+
+    .midprofile {
+      display: flex;
+    }
+
+    .midprofile-img {
+      height: 10px;
+      width: 10px;
+      border-radius: 20px;
+    }
+
+    .right {
+      margin-top: 50px;
+      width: 30%;
+    }
+
+
+    .r {
+      padding: 10px;
+      margin: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .right .r .b1 {
+      height: 500px;
+      width: 300px;
+      background-color: white;
+      border-radius: 10px;
+    }
+
+    .right .r .b2 {
+      height: 200px;
+      width: 300px;
+      background-color: white;
+      border-radius: 10px;
+      position: sticky;
+      top: 65px;
+    }
+
+    .right .msg {
+      position: fixed;
+      margin: 10px;
+      right: 0;
+      bottom: 0;
+      height: 50px;
+      width: 300px;
+      border-radius: 10px 10px 0px 0px;
+      background-color: rgb(208, 207, 207);
+    }
+
+    .linkedinnews {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin: 10px;
+    }
+
+    .news {
+      display: flex;
+      gap: 120px;
+      font-size: 20px;
+      font-family: Arial, Helvetica, sans-serif;
+      font: bold;
+      cursor: pointer;
+    }
+
+    .apple {
+      font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+      font: bold;
+      cursor: pointer;
+    }
+
+    .min {
+      opacity: 0.7;
+    }
+
+    .show {
+      font-size: 20px;
+      opacity: 0.6;
+      cursor: pointer;
+    }
+
+    .puzzel {
+      margin-top: 10px;
+      font-size: 20px;
+      opacity: 0.7;
+      cursor: pointer;
+    }
+
+    .games {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 10px;
+      cursor: pointer;
+    }
+
+    .zip1 {
+      display: flex;
+      gap: 10px;
+    }
+
+    .zip1 .image {
+      border-radius: 8px;
+    }
+
+    .zip {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .zip2 {
+      display: flex;
+      gap: 10px;
+    }
+
+    .zip2 .image {
+
+      border-radius: 8px;
+    }
+
+    .zip3 {
+      display: flex;
+      gap: 10px;
+    }
+
+    .zip3 .image {
+      border-radius: 8px;
+    }
+
+    .b2 .b2p {
+      margin: 10px;
+      margin-top: 40px;
+    }
+
+    .follow {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .submit {
+      width: 200px;
+      height: 30px;
+      border-radius: 20px;
+      color: blue;
+      cursor: pointer;
+    }
+
+    .sentpost {
+      display: flex;
+    }
+
+    .midprofile {
+      height: 60px;
+      width: 60px;
+      border-radius: 50px;
+      margin: 10px;
+      cursor: pointer;
+    }
+
+    .searchh {
+      border-radius: 20px;
+      height: 35px;
+      width: 500px;
+      font-size: 15px;
+      padding-left: 35px;
+      margin-top: 20px;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-evenly;
+      margin-left: 18px;
+      font-size: 18px;
+      align-items: center;
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .item span {
+      font-weight: 500;
+    }
+
+    .profileee {
+      display: flex;
+      align-items: flex-start;
+      width: 100%;
+    }
+
+    .profile-logo {
+      margin: 10px;
+      height: 50px;
+      width: 50px;
+      border-radius: 50%;
+    }
+
+    .user-info {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .user-info .name {
+      font-weight: bold;
+      font-size: 15px;
+      color: black;
+    }
+
+    .user-info .followers {
+      font-size: 13px;
+      color: rgb(112, 111, 111);
+    }
+
+    .user-info .time {
+      font-size: 12px;
+      color: gray;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <body>
+    <div class="container">
+      <div class="top">
+        <div class="logo">
+          <img src="logo.png" alt="">
+          <div class="searchbar">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <form action="">
+              <input type="search" name="search" class="search" id="" placeholder="Search">
+            </form>
+          </div>
+          <div class="topicons">
+            <div class="home common"> <i class="fa-solid fa-house"></i>
+              <p>Home</p>
+            </div>
+            <div class="network common"><i class="fa-solid fa-user-group"></i>
+              <p>My Network</p>
+            </div>
+            <div class="jobs common"><i class="fa-solid fa-briefcase"></i>
+              <p>Jobs</p>
+            </div>
+            <div class="message common"><i class="fa-regular fa-comment-dots"></i>
+              <p>Messaging</p>
+            </div>
+            <div class="notifications common"> <i class="fa-regular fa-bell"></i>
+              <p>Notifications</p>
+            </div>
+            <div class="me common"><i class="fa-solid fa-circle-user"></i>
+              <p>Me</p>
+            </div>
+            <div class="bussiness common"><i class="fa-solid fa-table-cells"></i>
+              <p>For Bussiness</p>
+            </div>
+            <div class="premium common"><i class="fa-solid fa-square"></i>
+              <p>Premium for 0</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="left">
+        <div class="b">
+          <div class="b1">
+            <div class="leftprofile">
+              <img src="banner.png" alt="" class="banner">
+              <img src="profile.png" alt="Profile" class="profile">
+              <div class="myname">
+                <h3 class="pujitha">PUJITHA GEDALA</h3>
+                <p class="aspring">Aspiring Software & AI Engineer | Proficient in Python & Data....</p>
+                <p class="hyd">Hyderabad, Telangana</p>
+                <div class="gctcc">
+                  <img src="gctc.png" alt="">
+                  <p class="gctc">Geethanjali College of Engineering and Technology</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="b2">
+            <div class="lefttprofile">
+              <div class="profileviewers">
+                <p>Profile viewers</p>
+                <p class="num">144</p>
+              </div>
+              <div class="postimpressions">
+                <p>Post impressions</p>
+                <p class="num">62</p>
+              </div>
+            </div>
+          </div>
+          <div class="b3">
+            <div class="b33">
+              <p class="access">Access exclusive tools & insights</p>
+              <p class="try">Try 1 month for ₹0</p>
+            </div>
+          </div>
+          <div class="b4">
+            <div class="sidebar">
+              <div class="item">
+                <i class="fa-solid fa-bookmark"></i>
+                <span>Saved items</span>
+              </div>
+              <div class="item">
+                <i class="fa-solid fa-user-group"></i>
+                <span>Groups</span>
+              </div>
+              <div class="item">
+                <i class="fa-regular fa-newspaper"></i>
+                <span>Newsletters</span>
+              </div>
+              <div class="item">
+                <i class="fa-regular fa-calendar"></i>
+                <span>Events</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="mid">
+        <div class="m">
+          <div class="b1">
+            <div class="sentpost">
+              <img src="profile.png" alt="" class="midprofile">
+              <form action="">
+                <input type="search" name="" id="" class="searchh" placeholder="Start a post">
+              </form>
+            </div>
+            <div class="actions">
+              <div class="item">
+                <i class="fa-solid fa-play" style="color: green;"></i>
+                <span>Video</span>
+              </div>
+              <div class="item">
+                <i class="fa-solid fa-image" style="color: #0073b1;"></i>
+                <span>Photo</span>
+              </div>
+              <div class="item">
+                <i class="fa-solid fa-newspaper" style="color: #e94e1b;"></i>
+                <span>Write article</span>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="b2">
+            <div class="profileee">
+              <img src="tuf.png" alt="TakeuForward" class="profile-logo">
+              <div class="user-info">
+                <p class="name">TakeuForward</p>
+                <p class="followers">1m followers</p>
+                <p class="time">2days • <i class="fa-solid fa-earth-americas"></i></p>
+              </div>
+            </div>
+
+            <div class="post-content" style="margin: 10px; font-family: Arial, sans-serif; font-size: 14px;">
+              <p>If you keep in touch with few friends around who are ambitious to change their lives, you will start to
+                become ambitious too</p>
+              <img src="tuf.png" alt="Python Tutorial"
+                style="width: 100%; border-radius: 8px; margin-top: 10px;">
+            </div>
+
+            <div class="actions" style="margin-top: 10px;">
+              <div class="item"><i class="fa-regular fa-thumbs-up"></i> <span>Like</span></div>
+              <div class="item"><i class="fa-regular fa-comment"></i> <span>Comment</span></div>
+              <div class="item"><i class="fa-solid fa-share"></i> <span>Share</span></div>
+              <div class="item"><i class="fa-solid fa-paper-plane"></i> <span>Send</span></div>
+            </div>
+          </div>
+
+          <div class="b3">
+            <div class="profileee">
+              <img src="geeks.png" alt="Python Geeks Logo" class="profile-logo">
+              <div class="user-info">
+                <p class="name">Python Geeks</p>
+                <p class="followers">7,813 followers</p>
+                <p class="time">1w • <i class="fa-solid fa-earth-americas"></i></p>
+              </div>
+            </div>
+
+            <div class="post-content" style="margin: 10px; font-family: Arial, sans-serif; font-size: 14px;">
+              <p>🚀 Python tips for beginners! Learn how to optimize loops and make your code more efficient.</p>
+              <img src="post-image.png" alt="Python Tutorial"
+                style="width: 100%; border-radius: 8px; margin-top: 10px;">
+            </div>
+
+            <div class="actions" style="margin-top: 10px;">
+              <div class="item"><i class="fa-regular fa-thumbs-up"></i> <span>Like</span></div>
+              <div class="item"><i class="fa-regular fa-comment"></i> <span>Comment</span></div>
+              <div class="item"><i class="fa-solid fa-share"></i> <span>Share</span></div>
+              <div class="item"><i class="fa-solid fa-paper-plane"></i> <span>Send</span></div>
+            </div>
+          </div>
+          <div class="b4">
+            <div class="profileee">
+              <img src="zip1.png" alt="Python Geeks Logo" class="profile-logo">
+              <div class="user-info">
+                <p class="name">Professioanl_Jokes</p>
+                <p class="followers">7k followers</p>
+                <p class="time">1month • <i class="fa-solid fa-earth-americas"></i></p>
+              </div>
+            </div>
+
+            <div class="post-content" style="margin: 10px; font-family: Arial, sans-serif; font-size: 14px;">
+              <p>Emojis speak louder than words. </p>
+              <img src="jokes.png" alt="Python Tutorial"
+                style="width: 100%; border-radius: 8px; margin-top: 10px;">
+            </div>
+
+            <div class="actions" style="margin-top: 10px;">
+              <div class="item"><i class="fa-regular fa-thumbs-up"></i> <span>Like</span></div>
+              <div class="item"><i class="fa-regular fa-comment"></i> <span>Comment</span></div>
+              <div class="item"><i class="fa-solid fa-share"></i> <span>Share</span></div>
+              <div class="item"><i class="fa-solid fa-paper-plane"></i> <span>Send</span></div>
+            </div>
+          </div>
+          <div class="b5">
+            <div class="profileee">
+              <img src="tuf.png" alt="Python Geeks Logo" class="profile-logo">
+              <div class="user-info">
+                <p class="name">Nithin Tomar</p>
+                <p class="followers">500 followers</p>
+                <p class="time">1w • <i class="fa-solid fa-earth-americas"></i></p>
+              </div>
+            </div>
+
+            <div class="post-content" style="margin: 10px; font-family: Arial, sans-serif; font-size: 14px;">
+              <p>DSA Problem : leet code problem 350</p>
+              <img src="leetcode.png" alt="Python Tutorial"
+                style="width: 100%; border-radius: 8px; margin-top: 10px;">
+            </div>
+
+            <div class="actions" style="margin-top: 10px;">
+              <div class="item"><i class="fa-regular fa-thumbs-up"></i> <span>Like</span></div>
+              <div class="item"><i class="fa-regular fa-comment"></i> <span>Comment</span></div>
+              <div class="item"><i class="fa-solid fa-share"></i> <span>Share</span></div>
+              <div class="item"><i class="fa-solid fa-paper-plane"></i> <span>Send</span></div>
+            </div>
+          </div>
+          <div class="b6">
+            <div class="profileee">
+              <img src="banner.png" alt="Python Geeks Logo" class="profile-logo">
+              <div class="user-info">
+                <p class="name">Shubam Pande</p>
+                <p class="followers">300 followers</p>
+                <p class="time">1yr • <i class="fa-solid fa-earth-americas"></i></p>
+              </div>
+            </div>
+
+            <div class="post-content" style="margin: 10px; font-family: Arial, sans-serif; font-size: 14px;">
+              <p>New certificate alert</p>
+              <img src="certificate.png" alt="Python Tutorial"
+                style="width: 100%; border-radius: 8px; margin-top: 10px;">
+            </div>
+
+            <div class="actions" style="margin-top: 10px;">
+              <div class="item"><i class="fa-regular fa-thumbs-up"></i> <span>Like</span></div>
+              <div class="item"><i class="fa-regular fa-comment"></i> <span>Comment</span></div>
+              <div class="item"><i class="fa-solid fa-share"></i> <span>Share</span></div>
+              <div class="item"><i class="fa-solid fa-paper-plane"></i> <span>Send</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="r">
+          <div class="b1">
+            <div class="linkedinnews">
+              <div class="news">
+                <p>LinkedIn News</p> <i class="fa-solid fa-circle-info"></i>
+              </div>
+              <p class="topstory">Top stories</p>
+              <p class="apple">Apple to debut iPhone 17 on Sept. 9</p>
+              <p class="min">12m ago • 112,971 readers</p>
+              <p class="apple">Is vibe coding the future?</p>
+              <p class="min">9h ago • 1,023 readers</p>
+              <p class="apple">Vaishno Devi landslide: Death toll rises</p>
+              <p class="min">9h ago • 850 readers</p>
+              <p class="apple">Indians rethink the U.S. education</p>
+              <p class="min">9h ago • 686 readers</p>
+              <p class="apple">India wakes up to 50% US tariffs</p>
+              <p class="min">9h ago • 570 readers</p>
+              <p class="show">Show more </p>
+              <p class="puzzel">Today's puzzels</p>
+            </div>
+            <div class="games">
+              <div class="zip1">
+                <img src="zip1.png" alt="" class="image">
+                <div class="zip">
+                  <p>Zip #163</p>
+                  <p>22 connections played</p>
+                </div>
+              </div>
+              <div class="zip2">
+                <img src="zip2.png" alt="" class="image">
+                <div class="zip">
+                  <p>Zip #163</p>
+                  <p>22 connections played</p>
+                </div>
+              </div>
+              <div class="zip3">
+                <img src="zip3.png" alt="" class="image">
+                <div class="zip">
+                  <p>Zip #163</p>
+                  <p>22 connections played</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="b2">
+            <img src="banner2.png" alt="" class="banner">
+            <img src="company.png" alt="" class="profile">
+            <div class="b2p">
+              <p>Shynrix</p>
+              <p>PUJITHA, still haven't followed our page ?</p>
+              <p>Receive daily updates for your first job !</p>
+              <form action="" class="follow">
+                <input type="submit" value=" Follow" class="submit">
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+  </body>
+
+</html>
